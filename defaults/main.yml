@@ -1,11 +1,59 @@
+---
+
+## Default variables
+
+### General
+
+#### apt_thirdparty_state [[[
+# **String**. General state of the role resources (`present` or `absent`).
+# Default value:
 apt_thirdparty_state: present
+# ]]]
 
+### Repository
+
+#### apt_thirdparty_repo_format [[[
+# **String**. Format of the repository configuration (`deb822` or `line`).
+# Default value:
 apt_thirdparty_repo_format: deb822
-apt_thirdparty_repo_line_remove: "{{ apt_thirdparty_repo_format != 'line' }}"
-apt_thirdparty_repo_suite: "{{ ansible_distribution_release }}"
-apt_thirdparty_repo_components: [main]
+# ]]]
 
+#### apt_thirdparty_repo_line_remove [[[
+# **Boolean**. Automatically clean up legacy line-based repo files if deb822 is active.
+# Default value:
+apt_thirdparty_repo_line_remove: "{{ apt_thirdparty_repo_format != 'line' }}"
+# ]]]
+
+#### apt_thirdparty_repo_suite [[[
+# **String**. Distribution release codename (e.g., `bookworm`, `jammy`).
+# Default value:
+apt_thirdparty_repo_suite: "{{ ansible_distribution_release }}"
+# ]]]
+
+#### apt_thirdparty_repo_components [[[
+# **List**. List of repository components.
+# Default value:
+apt_thirdparty_repo_components: [main]
+# ]]]
+
+### Unattended upgrades
+
+#### apt_thirdparty_unattended_upgrades_filename [[[
+# **String**. Filename for unattended-upgrades configuration.
+# Default value:
 apt_thirdparty_unattended_upgrades_filename: "90unattended-upgrades-{{ apt_thirdparty_repo_name }}"
+# ]]]
+
+#### apt_thirdparty_unattended_upgrades_origins_patterns [[[
+# **List**. Patterns defining allowed origins for automatic upgrades. Generated from the repository URL, suite and components,
+# empty when `apt_thirdparty_unattended_upgrades_allowed_origins` is set.
+# Default value:
 apt_thirdparty_unattended_upgrades_origins_patterns:
   "{{ [] if apt_thirdparty_unattended_upgrades_allowed_origins else apt_thirdparty_repo_unattended_upgrades_origins_patterns }}"
+# ]]]
+
+#### apt_thirdparty_unattended_upgrades_allowed_origins [[[
+# **List**. List of allowed origins for unattended upgrades.
+# Default value:
 apt_thirdparty_unattended_upgrades_allowed_origins: []
+# ]]]

@@ -1,20 +1,86 @@
-apt_thirdparty_repo_state: "{{ apt_thirdparty_state }}"
-apt_thirdparty_repo_key_path: "/etc/apt/keyrings/{{ apt_thirdparty_repo_name }}.asc"
-apt_thirdparty_repo_line_manage: "{{ apt_thirdparty_repo_format == 'line' or apt_thirdparty_repo_line_remove }}"
-apt_thirdparty_repo_line_state: "{% if apt_thirdparty_repo_line_remove %}absent{% else %}{{ apt_thirdparty_repo_state }}{% endif %}"
-apt_thirdparty_repo_line_path: "/etc/apt/sources.list.d/{{ apt_thirdparty_repo_name }}.list"
-apt_thirdparty_repo_deb822_manage: "{{ apt_thirdparty_repo_format == 'deb822' }}"
-apt_thirdparty_repo_deb822_state: "{{ apt_thirdparty_repo_state }}"
+---
 
+## Internal variables
+
+### Repository internals
+
+#### apt_thirdparty_repo_state [[[
+# **String**. State of the repository, follows `apt_thirdparty_state`.
+# Default value:
+apt_thirdparty_repo_state: "{{ apt_thirdparty_state }}"
+# ]]]
+
+#### apt_thirdparty_repo_key_path [[[
+# **String**. Path of the repository signing key, used by the `line` format.
+# Default value:
+apt_thirdparty_repo_key_path: "/etc/apt/keyrings/{{ apt_thirdparty_repo_name }}.asc"
+# ]]]
+
+#### apt_thirdparty_repo_line_manage [[[
+# **Boolean**. Whether the one-line-style tasks run (to configure or to clean up).
+# Default value:
+apt_thirdparty_repo_line_manage: "{{ apt_thirdparty_repo_format == 'line' or apt_thirdparty_repo_line_remove }}"
+# ]]]
+
+#### apt_thirdparty_repo_line_state [[[
+# **String**. State of the one-line-style repository file.
+# Default value:
+apt_thirdparty_repo_line_state: "{% if apt_thirdparty_repo_line_remove %}absent{% else %}{{ apt_thirdparty_repo_state }}{% endif %}"
+# ]]]
+
+#### apt_thirdparty_repo_line_path [[[
+# **String**. Path of the one-line-style repository file.
+# Default value:
+apt_thirdparty_repo_line_path: "/etc/apt/sources.list.d/{{ apt_thirdparty_repo_name }}.list"
+# ]]]
+
+#### apt_thirdparty_repo_deb822_manage [[[
+# **Boolean**. Whether the deb822 tasks run.
+# Default value:
+apt_thirdparty_repo_deb822_manage: "{{ apt_thirdparty_repo_format == 'deb822' }}"
+# ]]]
+
+#### apt_thirdparty_repo_deb822_state [[[
+# **String**. State of the deb822 repository.
+# Default value:
+apt_thirdparty_repo_deb822_state: "{{ apt_thirdparty_repo_state }}"
+# ]]]
+
+#### apt_thirdparty_repo_unattended_upgrades_origins_patterns [[[
+# **List**. Origins patterns generated from the repository URL, suite and components.
+# Default value:
 apt_thirdparty_repo_unattended_upgrades_origins_patterns: "{{
         ['site=' + apt_thirdparty_repo_url | urlsplit('hostname') +
         ',suite=' + apt_thirdparty_repo_suite] |
         product(apt_thirdparty_repo_components | map('regex_replace', '^(.*)$', 'component=\\1'))
         | map('join', ',')
     }}"
+# ]]]
 
+### Package internals
+
+#### apt_thirdparty_pkg_state [[[
+# **String**. State of the package, follows `apt_thirdparty_state`.
+# Default value:
 apt_thirdparty_pkg_state: "{{ apt_thirdparty_state }}"
-apt_thirdparty_pkg_install_mode: "{% if apt_thirdparty_pkg_url is defined %}url{% else %}repo{% endif %}"
-apt_thirdparty_pkg_specifier: "{{ apt_thirdparty_pkg }}{% if apt_thirdparty_version is defined %}={{ apt_thirdparty_version }}{% endif %}"
+# ]]]
 
+#### apt_thirdparty_pkg_install_mode [[[
+# **String**. Installation method: `url` when `apt_thirdparty_pkg_url` is defined, otherwise `repo`.
+# Default value:
+apt_thirdparty_pkg_install_mode: "{% if apt_thirdparty_pkg_url is defined %}url{% else %}repo{% endif %}"
+# ]]]
+
+#### apt_thirdparty_pkg_specifier [[[
+# **String**. Package name passed to apt, with `=version` appended when `apt_thirdparty_version` is defined.
+# Default value:
+apt_thirdparty_pkg_specifier: "{{ apt_thirdparty_pkg }}{% if apt_thirdparty_version is defined %}={{ apt_thirdparty_version }}{% endif %}"
+# ]]]
+
+### Unattended upgrades internals
+
+#### apt_thirdparty_unattended_upgrades_state [[[
+# **String**. State of the unattended-upgrades configuration, follows `apt_thirdparty_state`.
+# Default value:
 apt_thirdparty_unattended_upgrades_state: "{{ apt_thirdparty_state }}"
+# ]]]
